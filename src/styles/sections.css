@@ -313,11 +313,13 @@
 /* ===== Partners ===== */
 .partners .section-head { margin-bottom: 32px; }
 .marquee { display: grid; gap: 24px; overflow: hidden; mask-image: linear-gradient(to left, transparent, #000 8%, #000 92%, transparent); }
-.marquee-row { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+.marquee-row { display: flex; width: max-content; animation: marquee 60s linear infinite; will-change: transform; backface-visibility: hidden; }
 .marquee-row.is-reverse { animation-direction: reverse; }
 .marquee:hover .marquee-row { animation-play-state: paused; }
 .marquee-set { display: flex; align-items: center; gap: clamp(40px, 5vw, 72px); padding-inline-end: clamp(40px, 5vw, 72px); }
-.marquee-set img { height: 46px; width: auto; max-width: 140px; object-fit: contain; filter: var(--partner-filter); opacity: 0.85; }
+.marquee-set img { height: 46px; width: auto; max-width: 140px; object-fit: contain; opacity: 0.9; }
+/* Dark mode: only logos whose ink is near-black turn white; coloured logos keep their colours. */
+.marquee-set img.ink { filter: var(--partner-filter); }
 @keyframes marquee { to { transform: translateX(50%); } }
 
 /* ===== Feedback: chat cards ===== */

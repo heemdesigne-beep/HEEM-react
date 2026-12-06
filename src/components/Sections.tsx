@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { BRIEF_SERVICES, BRIEF_TIMING, CONTACT, FAQ, FEEDBACK, PARTNERS, PROCESS, SERVICES, STATS, TOOLS, waLink } from '../data'
+import { BRIEF_SERVICES, BRIEF_TIMING, CONTACT, FAQ, FEEDBACK, PARTNERS, PARTNER_INK, PARTNER_SIZE, PROCESS, SERVICES, STATS, TOOLS, waLink } from '../data'
 import { useReducedMotion } from '../hooks'
 import { SectionHead } from './Chrome'
 import { useViewer } from './Media'
@@ -95,7 +95,17 @@ export function Partners() {
             {[0, 1].map((copy) => (
               <ul key={copy} className="marquee-set" aria-hidden={copy === 1}>
                 {row.map((p) => (
-                  <li key={p}><img src={`/partners/${p}.png`} alt={copy ? '' : p.replace(/-/g, ' ')} loading="lazy" decoding="async" /></li>
+                  <li key={p}>
+                    <img
+                      src={`/partners/${p}.png`}
+                      alt={copy ? '' : p.replace(/-/g, ' ')}
+                      className={PARTNER_INK.has(p) ? 'ink' : undefined}
+                      width={Math.min(140, Math.round((46 * PARTNER_SIZE[p][0]) / PARTNER_SIZE[p][1]))}
+                      height={46}
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </li>
                 ))}
               </ul>
             ))}

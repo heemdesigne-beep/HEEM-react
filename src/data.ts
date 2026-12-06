@@ -144,6 +144,39 @@ export const PARTNERS = [
   'taallam-association', 'university-schools', 'ajyal-alkharj-schools', 'asma-almaani-schools', 'forsan-aljazira-schools',
 ]
 
+/** Intrinsic sizes (avoid layout shift in the marquee) and dark-ink logos that need to turn white on dark. */
+export const PARTNER_SIZE: Record<string, [number, number]> = {
+  'airon': [519, 260],
+  'ajyal-alkharj-schools': [243, 228],
+  'alalwi': [318, 473],
+  'asma-almaani-schools': [205, 297],
+  'bahri': [544, 318],
+  'civil-affairs': [328, 268],
+  'forsan-aljazira-schools': [291, 299],
+  'green-garden': [640, 312],
+  'hawawshi-art': [640, 187],
+  'jaddathi': [523, 523],
+  'jap-cookies': [324, 324],
+  'khobaraa': [253, 260],
+  'kollagena': [317, 306],
+  'muloha': [640, 272],
+  'national-development-agency-libya': [430, 243],
+  'nawa': [291, 240],
+  'petra': [149, 240],
+  'pulse': [188, 164],
+  'rakayez': [285, 207],
+  'rawahel-alhajj': [258, 290],
+  'sanad': [303, 240],
+  'shaam': [572, 237],
+  'shawarma-hatab': [640, 459],
+  'shika': [164, 234],
+  'taalil': [640, 316],
+  'taallam-association': [522, 267],
+  'university-schools': [209, 209],
+  'vertex': [419, 216],
+}
+export const PARTNER_INK = new Set(['alalwi', 'bahri', 'hawawshi-art', 'muloha', 'nawa', 'shaam', 'shawarma-hatab', 'shika', 'taalil', 'vertex', 'forsan-aljazira-schools'])
+
 export type ChatMessage = { from: 'client' | 'heem'; text: string; time: string }
 export type Conversation = { name: string; role: string; screenshot: string; messages: ChatMessage[] }
 
