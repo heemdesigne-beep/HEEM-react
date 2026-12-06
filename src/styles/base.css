@@ -184,3 +184,6 @@ textarea { caret-color: var(--accent); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
+
+/* Big titles use Palestine; body copy keeps Alexandria */
+h1, h2, h3, .hero-title, .footer-mark { font-family: 'Palestine', 'Piper', var(--font); font-weight: 400; }
