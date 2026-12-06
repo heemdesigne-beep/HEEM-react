@@ -7,16 +7,17 @@ import { waLink } from '../data'
 
 /* ===== Courses: three posters, a lecture list each, booking by form → ready-made WhatsApp message ===== */
 type Booking = { title: string; series: string; price: number; bundle?: boolean }
+type Person = { name: string; level: string; goal: string }
+const emptyPerson = (): Person => ({ name: '', level: '', goal: '' })
+const LEVELS = ['مبتدئ: لم أبدأ بعد', 'أساسيات: تعلّمت بعض الأشياء', 'متوسط: أشتغل أحيانًا', 'محترف: أريد التطوير']
 const money = (n: number) => `${n.toLocaleString('en-US')} جنيه`
 
 export function Courses() {
   const dlgRef = useRef<HTMLDialogElement>(null)
   const [course, setCourse] = useState<Booking>({ title: COURSES[0].title, series: COURSES[0].series, price: COURSES[0].price })
   const [group, setGroup] = useState(false)
-  const [name, setName] = useState('')
+  const [people, setPeople] = useState<Person[]>(() => [emptyPerson(), emptyPerson(), emptyPerson()])
   const [phone, setPhone] = useState('')
-  const [level, setLevel] = useState('')
-  const [goal, setGoal] = useState('')
   const [when, setWhen] = useState('')
   const [error, setError] = useState('')
 
@@ -27,24 +28,35 @@ export function Courses() {
     dlgRef.current?.showModal()
   }
 
+  const isGroup = group && !!course.bundle
+  const crew = people.slice(0, isGroup ? 3 : 1)
+  const setPerson = (i: number, patch: Partial<Person>) => {
+    setPeople((prev) => prev.map((p, k) => (k === i ? { ...p, ...patch } : p)))
+    setError('')
+  }
+
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    const digits = phone.replace(/\D/g, '')
-    if (name.trim().length < 2) return setError('اكتب اسمك')
-    if (digits.length < 8) return setError('اكتب رقم واتساب صحيح')
-    if (!level) return setError('اختر مستواك')
-    if (goal.trim().length < 3) return setError('اكتب هدفك من الكورس')
-    const text = [
+    for (let i = 0; i < crew.length; i++) {
+      const who = isGroup ? `المشترك ${i + 1}` : ''
+      if (crew[i].name.trim().length < 2) return setError(isGroup ? `اكتب اسم ${who}` : 'اكتب اسمك')
+      if (!crew[i].level) return setError(isGroup ? `اختر مستوى ${who}` : 'اختر مستواك')
+      if (crew[i].goal.trim().length < 3) return setError(isGroup ? `اكتب هدف ${who} من الكورس` : 'اكتب هدفك من الكورس')
+    }
+    if (phone.replace(/\D/g, '').length < 8) return setError('اكتب رقم واتساب صحيح')
+    const lines = [
       'مرحبًا محمد، أريد حجز مكان في كورس:',
       `«${course.title}» (${course.series})`,
-      group && course.bundle ? `نوع الحجز: عرض 3 أصحاب (${money(BUNDLE.group.price)} لـ 3 باقات)` : `السعر: ${money(course.price)}`,
-      `الاسم: ${name.trim()}`,
-      `رقم الواتساب: ${phone.trim()}`,
-      `المستوى: ${level}`,
-      `الهدف من الكورس: ${goal.trim()}`,
+      isGroup ? `نوع الحجز: عرض 3 أصحاب (${money(BUNDLE.group.price)} لـ 3 باقات)` : `السعر: ${money(course.price)}`,
+      ...crew.flatMap((p, i) => [
+        isGroup ? `\nالمشترك ${i + 1}: ${p.name.trim()}` : `الاسم: ${p.name.trim()}`,
+        `المستوى: ${p.level}`,
+        `الهدف من الكورس: ${p.goal.trim()}`,
+      ]),
+      `\nرقم الواتساب للتواصل: ${phone.trim()}`,
       when.trim() ? `الميعاد المناسب: ${when.trim()}` : '',
-    ].filter(Boolean).join('\n')
-    window.open(waLink(text), '_blank', 'noopener,noreferrer')
+    ]
+    window.open(waLink(lines.filter(Boolean).join('\n')), '_blank', 'noopener,noreferrer')
     dlgRef.current?.close()
   }
 
@@ -114,33 +126,35 @@ export function Courses() {
       <dialog ref={dlgRef} className="booking" aria-label="حجز كورس" onClick={(e) => e.target === e.currentTarget && dlgRef.current?.close()}>
         <form onSubmit={submit} noValidate>
           <h3>حجز: {course.title}</h3>
-          <label>الاسم
-            <input value={name} onChange={(e) => { setName(e.target.value); setError('') }} autoComplete="name" placeholder="اسمك الكامل" />
-          </label>
-          <label>رقم الواتساب
+          {course.bundle && (
+            <label className="booking-check">
+              <input type="checkbox" checked={group} onChange={(e) => { setGroup(e.target.checked); setError('') }} />
+              <span>هنشترك 3 أصحاب مع بعض (عرض {money(BUNDLE.group.price)} لـ 3 باقات)</span>
+            </label>
+          )}
+          {crew.map((p, i) => (
+            <fieldset key={i} className="booking-person">
+              {isGroup && <legend>المشترك {i + 1}{i === 0 ? ' (صاحب الحجز)' : ''}</legend>}
+              <label>{isGroup ? 'الاسم' : 'الاسم'}
+                <input value={p.name} onChange={(e) => setPerson(i, { name: e.target.value })} autoComplete={i === 0 ? 'name' : 'off'} placeholder="الاسم الكامل" />
+              </label>
+              <label>المستوى الحالي في مجال الكورس
+                <select value={p.level} onChange={(e) => setPerson(i, { level: e.target.value })}>
+                  <option value="">اختر المستوى</option>
+                  {LEVELS.map((l) => <option key={l} value={l}>{l}</option>)}
+                </select>
+              </label>
+              <label>الهدف من الكورس
+                <textarea value={p.goal} onChange={(e) => setPerson(i, { goal: e.target.value })} rows={2} placeholder="مثال: أبدأ شغل فري لانس، أو أطوّر مشروعي" />
+              </label>
+            </fieldset>
+          ))}
+          <label>{isGroup ? 'رقم الواتساب للتواصل (صاحب الحجز)' : 'رقم الواتساب'}
             <input value={phone} onChange={(e) => { setPhone(e.target.value); setError('') }} inputMode="tel" autoComplete="tel" dir="ltr" placeholder="01XXXXXXXXX" />
-          </label>
-          <label>مستواك الحالي في مجال الكورس
-            <select value={level} onChange={(e) => { setLevel(e.target.value); setError('') }}>
-              <option value="">اختر مستواك</option>
-              <option value="مبتدئ: لم أبدأ بعد">مبتدئ: لم أبدأ بعد</option>
-              <option value="أساسيات: تعلّمت بعض الأشياء">أساسيات: تعلّمت بعض الأشياء</option>
-              <option value="متوسط: أشتغل أحيانًا">متوسط: أشتغل أحيانًا</option>
-              <option value="محترف: أريد التطوير">محترف: أريد التطوير</option>
-            </select>
-          </label>
-          <label>هدفك من الكورس
-            <textarea value={goal} onChange={(e) => { setGoal(e.target.value); setError('') }} rows={3} placeholder="مثال: أبدأ شغل فري لانس، أو أطوّر مشروعي" />
           </label>
           <label>الميعاد المناسب لك (اختياري)
             <input value={when} onChange={(e) => setWhen(e.target.value)} placeholder="مثال: بعد العصر، أو أقرب دفعة" />
           </label>
-          {course.bundle && (
-            <label className="booking-check">
-              <input type="checkbox" checked={group} onChange={(e) => setGroup(e.target.checked)} />
-              <span>هنشترك 3 أصحاب مع بعض (عرض {money(BUNDLE.group.price)} لـ 3 باقات)</span>
-            </label>
-          )}
           {error && <p className="booking-error" role="alert">{error}</p>}
           <div className="booking-actions">
             <button type="submit" className="btn btn-wa">أكّد الحجز على واتساب</button>
