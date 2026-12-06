@@ -30,8 +30,8 @@ export function About() {
             {TOOLS.map((t) => <li key={t}>{t}</li>)}
           </ul>
         </div>
-        <figure className="media about-portrait">
-          <img src="/img/approved_about-portrait-v2.webp" alt="صورة محمد إبراهيم" width={900} height={1100} loading="lazy" decoding="async" />
+        <figure className="about-portrait">
+          <img src="/img/about-cutout.webp" alt="صورة محمد إبراهيم" width={787} height={746} loading="lazy" decoding="async" />
         </figure>
       </div>
     </section>

@@ -281,11 +281,10 @@
 
 /* ===== About ===== */
 .about-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-.about-portrait { aspect-ratio: 4 / 5; max-height: calc(100svh - var(--header-h) - 120px); justify-self: center; width: 100%; max-width: 520px; margin: 0; border-radius: 0; box-shadow: none; background: none; overflow: visible; }
-.about-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 8% 50%; border-radius: 0;
-  /* no frame: the photo dissolves into the section background */
-  -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 46%, #000 52%, transparent 100%);
-  mask-image: radial-gradient(ellipse 62% 60% at 50% 46%, #000 52%, transparent 100%); }
+.about-portrait { margin: 0; justify-self: center; width: 100%; max-width: 640px; align-self: center; background: none; border-radius: 0; box-shadow: none; overflow: visible; }
+/* the portrait is a transparent cut-out: no frame, it floats on the section and fades at the bottom */
+.about-portrait img { display: block; width: 100%; height: auto; max-height: calc(100svh - var(--header-h) - 80px); object-fit: contain; object-position: center bottom;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent 99%); mask-image: linear-gradient(#000 78%, transparent 99%); }
 .about-copy h2 { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem); font-weight: 700; line-height: 1.4; text-wrap: balance; }
 .about-copy h2 em { font-style: normal; color: var(--accent-text); }
 .about-copy > p:not(.chapter) { color: var(--muted); max-width: 64ch; margin-top: 16px; }
@@ -505,7 +504,7 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
   .player { height: auto; aspect-ratio: 16 / 9; }
   .work-track { grid-auto-columns: 80%; }
   .about-grid, .feedback-grid, .export { grid-template-columns: 1fr; }
-  .about-portrait { order: -1; max-width: 360px; max-height: none; justify-self: start; }
+  .about-portrait { order: -1; max-width: 420px; justify-self: center; }
   .stats { grid-template-columns: repeat(2, 1fr); gap: 16px 0; }
   .stats div:nth-child(3) { padding-inline-start: 0; border: 0; }
   .shorts { grid-auto-columns: clamp(150px, 42vw, 220px); }
