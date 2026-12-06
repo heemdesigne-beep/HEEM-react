@@ -1,15 +1,18 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { SectionHead } from './Chrome'
-import { COURSES } from '../data'
-import type { Course } from '../data'
+import { BUNDLE, COURSES } from '../data'
 import { waLink } from '../data'
 
 
 /* ===== Courses: three posters, a lecture list each, booking by form → ready-made WhatsApp message ===== */
+type Booking = { title: string; series: string; price: number; bundle?: boolean }
+const money = (n: number) => `${n.toLocaleString('en-US')} جنيه`
+
 export function Courses() {
   const dlgRef = useRef<HTMLDialogElement>(null)
-  const [course, setCourse] = useState<Course>(COURSES[0])
+  const [course, setCourse] = useState<Booking>({ title: COURSES[0].title, series: COURSES[0].series, price: COURSES[0].price })
+  const [group, setGroup] = useState(false)
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [level, setLevel] = useState('')
@@ -17,8 +20,9 @@ export function Courses() {
   const [when, setWhen] = useState('')
   const [error, setError] = useState('')
 
-  const book = (c: Course) => {
+  const book = (c: Booking) => {
     setCourse(c)
+    setGroup(false)
     setError('')
     dlgRef.current?.showModal()
   }
@@ -33,6 +37,7 @@ export function Courses() {
     const text = [
       'مرحبًا محمد، أريد حجز مكان في كورس:',
       `«${course.title}» (${course.series})`,
+      group && course.bundle ? `نوع الحجز: عرض 3 أصحاب (${money(BUNDLE.group.price)} لـ 3 باقات)` : `السعر: ${money(course.price)}`,
       `الاسم: ${name.trim()}`,
       `رقم الواتساب: ${phone.trim()}`,
       `المستوى: ${level}`,
@@ -72,11 +77,29 @@ export function Courses() {
                   <summary>محاور المحاضرات</summary>
                   <ol>{c.lectures.map((l) => <li key={l}>{l}</li>)}</ol>
                 </details>
-                <button type="button" className="btn btn-primary" onClick={() => book(c)}>احجز مكانك</button>
+                <p className="course-price"><b>{money(c.price)}</b> <s>{money(c.oldPrice)}</s></p>
+                <button type="button" className="btn btn-primary" onClick={() => book({ title: c.title, series: c.series, price: c.price })}>احجز مكانك</button>
               </div>
             </li>
           ))}
         </ul>
+
+        <div className="bundle">
+          <div className="bundle-main">
+            <p className="course-series">وفّر أكتر</p>
+            <h3>{BUNDLE.title}</h3>
+            <p className="course-line">{BUNDLE.line}</p>
+            <ul className="bundle-items">
+              {BUNDLE.items.map((it) => <li key={it.title}><b>{it.title}</b><span>{it.line}</span></li>)}
+            </ul>
+            <ul className="course-tags">{BUNDLE.facts.map((f) => <li key={f}>{f}</li>)}</ul>
+          </div>
+          <div className="bundle-buy">
+            <p className="course-price big"><b>{money(BUNDLE.price)}</b> <s>{money(BUNDLE.oldPrice)}</s></p>
+            <button type="button" className="btn btn-primary" onClick={() => book({ title: 'الباقة الشاملة (3 كورسات)', series: '24 محاضرة', price: BUNDLE.price, bundle: true })}>احجز الباقة الشاملة</button>
+            <p className="bundle-group">عرض 3 أصحاب: ثلاث باقات بـ <b>{money(BUNDLE.group.price)}</b> بدل <s>{money(BUNDLE.group.oldPrice)}</s>، وتوفروا {money(BUNDLE.group.save)}.</p>
+          </div>
+        </div>
       </div>
 
       <dialog ref={dlgRef} className="booking" aria-label="حجز كورس" onClick={(e) => e.target === e.currentTarget && dlgRef.current?.close()}>
@@ -103,6 +126,12 @@ export function Courses() {
           <label>الميعاد المناسب لك (اختياري)
             <input value={when} onChange={(e) => setWhen(e.target.value)} placeholder="مثال: بعد العصر، أو أقرب دفعة" />
           </label>
+          {course.bundle && (
+            <label className="booking-check">
+              <input type="checkbox" checked={group} onChange={(e) => setGroup(e.target.checked)} />
+              <span>هنشترك 3 أصحاب مع بعض (عرض {money(BUNDLE.group.price)} لـ 3 باقات)</span>
+            </label>
+          )}
           {error && <p className="booking-error" role="alert">{error}</p>}
           <div className="booking-actions">
             <button type="submit" className="btn btn-wa">أكّد الحجز على واتساب</button>

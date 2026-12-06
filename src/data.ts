@@ -240,21 +240,35 @@ export const FAQ = [
 export const BRIEF_SERVICES = ['هوية بصرية', 'تصميمات ومطبوعات', 'مونتاج فيديو', 'تعاون مستمر', 'لم أحدد احتياجي بعد']
 export const BRIEF_TIMING = ['خلال أسبوع', 'خلال شهر', 'مرن']
 
-export type Course = { id: string; series: string; title: string; line: string; cover: string; tools: string[]; lectures: string[] }
+export type Course = { id: string; price: number; oldPrice: number; series: string; title: string; line: string; cover: string; tools: string[]; lectures: string[] }
 export const COURSES: Course[] = [
   {
-    id: 'awal', series: 'الكورس الأول من 3', title: 'أول الطريق', cover: '/courses/awal.webp', tools: ['Premiere Pro'],
+    id: 'awal', price: 1000, oldPrice: 1250, series: 'الكورس الأول من 3', title: 'أول الطريق', cover: '/courses/awal.webp', tools: ['Premiere Pro'],
     line: 'من الصفر: مونتاج مع أساسيات التصوير والصوت وكتابة النص. تخرج قادرًا على إنتاج فيديو كامل بنفسك.',
     lectures: ['مدخل إلى عالم المونتاج', 'أساسيات التصوير بالموبايل والكاميرا', 'أساسيات الصوت والتسجيل', 'الكتابة للفيديو: السيناريو والنص', 'أول مشروع مونتاج: القص والترتيب', 'التحويلات والمؤثرات والنصوص', 'تصحيح الألوان والصوت', 'التصدير والنشر: مشروع التخرج'],
   },
   {
-    id: 'malameh', series: 'الكورس الثاني من 3', title: 'ملامح الطريق', cover: '/courses/malameh.webp', tools: ['Photoshop', 'Illustrator'],
+    id: 'malameh', price: 1000, oldPrice: 1250, series: 'الكورس الثاني من 3', title: 'ملامح الطريق', cover: '/courses/malameh.webp', tools: ['Photoshop', 'Illustrator'],
     line: 'التصميم الثابت من الصفر: بوستات سوشيال، معالجة صور، شعارات وهوية بصرية، وبورتفوليو متكامل.',
     lectures: ['مدخل إلى التصميم الثابت', 'أساسيات الفوتوشوب', 'التصميم للسوشيال ميديا', 'معالجة الصور وتعديلها', 'مدخل إلى الإلستريتور', 'تصميم الشعارات', 'تصميم الهوية البصرية', 'مشروع التخرج: بورتفوليو متكامل'],
   },
   {
-    id: 'rafeeq', series: 'الكورس الثالث من 3', title: 'رفيق الطريق', cover: '/courses/rafeeq.webp', tools: ['Midjourney', 'Runway', 'ChatGPT'],
+    id: 'rafeeq', price: 1000, oldPrice: 1250, series: 'الكورس الثالث من 3', title: 'رفيق الطريق', cover: '/courses/rafeeq.webp', tools: ['Midjourney', 'Runway', 'ChatGPT'],
     line: 'أدوات الذكاء الاصطناعي للصور والفيديو وتسريع الشغل، وبناء Workflow يدمجها مع أدواتك التقليدية.',
     lectures: ['مدخل إلى الذكاء الاصطناعي للمصممين', 'توليد الصور بالذكاء الاصطناعي', 'تحرير وتعديل الصور بالذكاء الاصطناعي', 'الذكاء الاصطناعي في التصميم والبراندينج', 'توليد وتحرير الفيديو', 'أدوات الإنتاجية والأتمتة', 'بناء Workflow متكامل', 'مشروع التخرج: بورتفوليو بالـ AI'],
   },
 ]
+
+export const BUNDLE = {
+  title: 'الباقة الشاملة: 3 كورسات في باقة واحدة',
+  line: 'ابدأ رحلتك في التصميم وصناعة المحتوى بأهم المهارات المطلوبة في سوق العمل، بسعر مميز.',
+  items: [
+    { title: 'أول الطريق', line: 'المونتاج من الصفر: التصوير والإضاءة والصوت والنصوص والانتقالات، حتى التصدير وتنفيذ مشروعك.' },
+    { title: 'ملامح الطريق', line: 'الجرافيك ديزاين: Photoshop وIllustrator، بوستات السوشيال، الشعارات والهويات البصرية.' },
+    { title: 'رفيق الطريق', line: 'الذكاء الاصطناعي: البرومبتات، توليد الصور والفيديو والصوت، ودمج الـ AI في شغلك.' },
+  ],
+  facts: ['3 كورسات متكاملة', '24 محاضرة أونلاين تفاعلية', 'تطبيقات ومشروعات عملية', '3 مجالات تكمل بعضها'],
+  price: 2500,
+  oldPrice: 3750,
+  group: { price: 7500, oldPrice: 9000, save: 1500 },
+}
