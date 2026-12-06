@@ -206,7 +206,7 @@ function ReelCard({ reel, index, list = REELS }: { reel: Reel; index: number; li
     <li className="reel">
       <button type="button" onClick={() => open({ kind: 'video', video: reel.video, title: reel.title, playlist: list, index })}>
         <span className="media reel-media">
-          <img src={reel.cover} alt="" loading={index < 6 ? 'eager' : 'lazy'} decoding="async" width={360} height={640} />
+          <img src={reel.cover} alt="" loading={index < 6 ? 'eager' : 'lazy'} decoding="async" width={360} height={640} onError={(e) => e.currentTarget.parentElement?.classList.add('cover-failed')} />
           <span className="reel-badge" aria-hidden="true"><span className="rec-dot" /> R.{String(index + 1).padStart(2, '0')}</span>
           <span className="reel-play" aria-hidden="true"><PlayIcon /></span>
           <span className="reel-title">{reel.title}</span>
@@ -222,7 +222,7 @@ function FilmCard({ reel, index, list = FILMS }: { reel: Reel; index: number; li
     <li className="film">
       <button type="button" onClick={() => open({ kind: 'video', video: reel.video, title: reel.title, playlist: list, index })}>
         <span className="media film-thumb">
-          <img src={reel.cover} alt="" loading="lazy" decoding="async" width={320} height={180} />
+          <img src={reel.cover} alt="" loading="lazy" decoding="async" width={320} height={180} onError={(e) => e.currentTarget.parentElement?.classList.add('cover-failed')} />
           <span className="film-play" aria-hidden="true"><PlayIcon /></span>
         </span>
         <span className="film-title">{reel.title}</span>
