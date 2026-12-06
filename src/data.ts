@@ -84,7 +84,7 @@ export const FILMS: Reel[] = [
   { title: 'Vertex — تطوير فيديو المنصة', cover: '/reels/yt-1wtut-tCtPI.jpg', video: y('1wtut-tCtPI') },
   { title: 'Vertex — تصوير واحد، مشهد جديد بالكامل', cover: '/reels/yt-ZlxMx7Wcyz0.jpg', video: y('ZlxMx7Wcyz0') },
   { title: 'Vertex — دورة RSPI', cover: '/reels/yt-m1SmIIWahEA.jpg', video: y('m1SmIIWahEA') },
-  { title: 'Vertex — تحريك الشعار', cover: '/reels/yt-eqXJxWjQtJE.jpg', video: y('eqXJxWjQtJE') },
+  { title: 'Vertex — تحريك الشعار', cover: 'https://i.ytimg.com/vi/eqXJxWjQtJE/hq2.jpg', video: y('eqXJxWjQtJE') },
 ]
 
 export const REELS: Reel[] = [

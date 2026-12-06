@@ -259,7 +259,7 @@
   font-family: var(--font-data); font-size: 0.6875rem; font-weight: 700; direction: ltr;
 }
 .reel-play {
-  position: absolute; inset: 0; margin: auto; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center;
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%; margin: 0; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center;
   border-radius: 50%; background: rgb(255 255 255 / 0.9); color: #0f1640;
   opacity: 0.85; transition: transform var(--t-fast) var(--ease-out), opacity var(--t-mid);
 }
@@ -275,7 +275,7 @@
 }
 .film button:hover { background: color-mix(in srgb, var(--surface-2) 70%, var(--accent) 12%); }
 .film-thumb { flex: none; width: 112px; aspect-ratio: 16 / 9; border-radius: 8px; }
-.film-play { position: absolute; inset: 0; margin: auto; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / 0.9); color: #0f1640; }
+.film-play { position: absolute; top: 50%; left: 50%; translate: -50% -50%; margin: 0; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / 0.9); color: #0f1640; }
 .film-play svg { width: 12px; height: 12px; }
 .film-title { font-size: 0.875rem; font-weight: 700; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
