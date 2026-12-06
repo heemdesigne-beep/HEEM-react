@@ -622,8 +622,9 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
 .booking form { display: grid; gap: 14px; padding: 22px; }
 .booking h3 { margin: 0; font-size: var(--text-h3); }
 .booking label { display: grid; gap: 6px; font-size: 0.875rem; font-weight: 700; }
-.booking input { font: inherit; font-weight: 400; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); }
-.booking input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.booking input, .booking select, .booking textarea { font: inherit; font-weight: 400; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); }
+.booking textarea { resize: vertical; }
+.booking input:focus-visible, .booking select:focus-visible, .booking textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .booking-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .booking-error { margin: 0; color: var(--rec); font-size: 0.875rem; }
 .booking-note { margin: 0; font-size: 0.8125rem; color: var(--muted); }

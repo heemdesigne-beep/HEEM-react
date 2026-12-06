@@ -12,6 +12,8 @@ export function Courses() {
   const [course, setCourse] = useState<Course>(COURSES[0])
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+  const [level, setLevel] = useState('')
+  const [goal, setGoal] = useState('')
   const [when, setWhen] = useState('')
   const [error, setError] = useState('')
 
@@ -26,11 +28,15 @@ export function Courses() {
     const digits = phone.replace(/\D/g, '')
     if (name.trim().length < 2) return setError('اكتب اسمك')
     if (digits.length < 8) return setError('اكتب رقم واتساب صحيح')
+    if (!level) return setError('اختر مستواك')
+    if (goal.trim().length < 3) return setError('اكتب هدفك من الكورس')
     const text = [
       'مرحبًا محمد، أريد حجز مكان في كورس:',
       `«${course.title}» (${course.series})`,
       `الاسم: ${name.trim()}`,
       `رقم الواتساب: ${phone.trim()}`,
+      `المستوى: ${level}`,
+      `الهدف من الكورس: ${goal.trim()}`,
       when.trim() ? `الميعاد المناسب: ${when.trim()}` : '',
     ].filter(Boolean).join('\n')
     window.open(waLink(text), '_blank', 'noopener,noreferrer')
@@ -81,6 +87,18 @@ export function Courses() {
           </label>
           <label>رقم الواتساب
             <input value={phone} onChange={(e) => { setPhone(e.target.value); setError('') }} inputMode="tel" autoComplete="tel" dir="ltr" placeholder="01XXXXXXXXX" />
+          </label>
+          <label>مستواك الحالي في مجال الكورس
+            <select value={level} onChange={(e) => { setLevel(e.target.value); setError('') }}>
+              <option value="">اختر مستواك</option>
+              <option value="مبتدئ: لم أبدأ بعد">مبتدئ: لم أبدأ بعد</option>
+              <option value="أساسيات: تعلّمت بعض الأشياء">أساسيات: تعلّمت بعض الأشياء</option>
+              <option value="متوسط: أشتغل أحيانًا">متوسط: أشتغل أحيانًا</option>
+              <option value="محترف: أريد التطوير">محترف: أريد التطوير</option>
+            </select>
+          </label>
+          <label>هدفك من الكورس
+            <textarea value={goal} onChange={(e) => { setGoal(e.target.value); setError('') }} rows={3} placeholder="مثال: أبدأ شغل فري لانس، أو أطوّر مشروعي" />
           </label>
           <label>الميعاد المناسب لك (اختياري)
             <input value={when} onChange={(e) => setWhen(e.target.value)} placeholder="مثال: بعد العصر، أو أقرب دفعة" />
