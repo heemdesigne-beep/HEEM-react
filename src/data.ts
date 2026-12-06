@@ -270,5 +270,5 @@ export const BUNDLE = {
   facts: ['3 كورسات متكاملة', '24 محاضرة أونلاين تفاعلية', 'تطبيقات ومشروعات عملية', '3 مجالات تكمل بعضها'],
   price: 2500,
   oldPrice: 3750,
-  group: { price: 7500, oldPrice: 9000, save: 1500 },
+  group: { price: 7000, oldPrice: 7500, save: 500 },
 }
