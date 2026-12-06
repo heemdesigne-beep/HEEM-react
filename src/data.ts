@@ -88,8 +88,10 @@ export const FILMS: Reel[] = [
 ]
 
 export const REELS: Reel[] = [
-  { title: 'مشروع جديد — دبي', cover: '/reels/drive-1bK0Zbwj0y_ojgIiHPWcZDAc28u-tsxNL.jpg', video: d('1bK0Zbwj0y_ojgIiHPWcZDAc28u-tsxNL') },
-  { title: 'فيديو جديد', cover: '/reels/drive-1opMaWJPB-ORHEz7dCwNM97Nqfl6_NuNa.jpg', video: d('1opMaWJPB-ORHEz7dCwNM97Nqfl6_NuNa') },
+  { title: 'دبي - فيلا كلاسيك', cover: 'https://drive.google.com/thumbnail?id=1A75ZsSekuIRm1-bmpsYEmfdCCkJ5gJk4&sz=w600', video: d('1A75ZsSekuIRm1-bmpsYEmfdCCkJ5gJk4') },
+  { title: 'مشروعين متشابهين - دبي', cover: '/reels/drive-1bK0Zbwj0y_ojgIiHPWcZDAc28u-tsxNL.jpg', video: d('1bK0Zbwj0y_ojgIiHPWcZDAc28u-tsxNL') },
+  { title: 'فيلا مودرن - دبي', cover: '/reels/drive-1opMaWJPB-ORHEz7dCwNM97Nqfl6_NuNa.jpg', video: d('1opMaWJPB-ORHEz7dCwNM97Nqfl6_NuNa') },
+  { title: 'شام — إعلان فرع دبي', cover: '/reels/shaam-dubai-branch-ad.webp', video: d('1yuYWsqYGIWm55Xe-3iNaZyNEvPtpv6et') },
   { title: 'هيم — أصنع الاختلاف', cover: '/reels/heem-create-the-difference.webp', video: y('M8fBFyw1Z-E') },
   { title: 'من صورة إلى إعلان', cover: '/reels/ai-ad-transformation-reel.webp', video: d('1TBsbV5Rpy2U7OSEmDeGQDomnWRa8yOTt') },
   { title: 'إعلان منتجات — كولاجينا', cover: '/reels/kollagena-product-ad.webp', video: d('1EKjiYupvbwWdRhTjZyftu0Vn7TjgmnRv') },
@@ -97,7 +99,6 @@ export const REELS: Reel[] = [
   { title: 'فيديو تعريفي — مركز طبي', cover: '/reels/medical-center-promo.webp', video: d('1dy1ag2vhDdkYr1WeOqWEDVgOuWofehal') },
   { title: 'إعلان معمل تحاليل — خدمات متكاملة', cover: '/reels/medical-lab-promo.webp', video: d('1xQQ4Gk9-6W7mn_fF-CP7gVIEh3WHBmf_') },
   { title: 'إعلان صيدلية — عروض ومنتجات', cover: '/reels/pharmacy-offers-ad.webp', video: d('1rPb-sxQSKcvA8Ueyl5h53dxVSFryDvm0') },
-  { title: 'شام — إعلان فرع دبي', cover: '/reels/shaam-dubai-branch-ad.webp', video: d('1yuYWsqYGIWm55Xe-3iNaZyNEvPtpv6et') },
   { title: 'موشن جرافيك — محتوى تفاعلي', cover: '/reels/social-engagement-motion.webp', video: d('1ctJByGLiDcVmJ3Dj6QVg1xkftN7CeoUK') },
   { title: 'فيديو عقاري — من الإنشاء للتصور النهائي', cover: '/reels/real-estate-design-preview.webp', video: d('1eC7RedegAX-wtS9AnjlCPxD5S49vMAoT') },
   { title: 'فيديو عقاري — شرح المخطط', cover: '/reels/real-estate-floor-plan-video.webp', video: d('1sDsAP3VANYH1f172yT6DLddaww4GvqNu') },
@@ -107,6 +108,9 @@ export const REELS: Reel[] = [
   { title: 'مونتاج عقاري — استعراض فيلا', cover: '/reels/real-estate-villa-showcase.webp', video: d('1bKQizJTA-77nJLrEAKJDn0TeWqX2z9XD') },
   { title: 'فيديو عقاري — جولة في فيلا', cover: '/reels/real-estate-villa-tour.webp', video: d('1AQKmjkr2AbVXMJ-N_KCWzLGRUMWPNxuI') },
 ]
+
+/** Every montage video on the site (films first, then reels). */
+export const ALL_MONTAGE: Reel[] = [...FILMS, ...REELS]
 
 export const TOOLS = ['Photoshop', 'Illustrator', 'Premiere Pro', 'After Effects', 'Canva', 'CapCut']
 

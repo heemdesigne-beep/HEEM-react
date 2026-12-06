@@ -1,13 +1,19 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react'
-import { CONTACT, FILMS, REELS, SHOWREEL, embedUrl } from '../data'
+import { ALL_MONTAGE, FILMS, REELS, SHOWREEL, embedUrl } from '../data'
 import type { Reel, Video } from '../data'
 import { useAutoScroll, useInView, useReducedMotion } from '../hooks'
 import { SectionHead } from './Chrome'
 import { ArrowIcon, CloseIcon, PlayIcon, SwapIcon } from './icons'
 
+const ChevronIcon = ({ dir }: { dir: 'l' | 'r' }) => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+    <path d={dir === 'l' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
 /* ===== Viewer: one dialog for videos and enlarged images ===== */
-type ViewerItem = { kind: 'video'; video: Video; title: string } | { kind: 'image'; src: string; title: string }
+type ViewerItem = { kind: 'video'; video: Video; title: string; playlist?: Reel[]; index?: number } | { kind: 'image'; src: string; title: string }
 type ViewerApi = { open: (item: ViewerItem) => void }
 const ViewerContext = createContext<ViewerApi>({ open: () => undefined })
 export const useViewer = () => useContext(ViewerContext)
@@ -21,6 +27,13 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
     requestAnimationFrame(() => ref.current?.showModal())
   }, [])
   const close = () => ref.current?.close()
+  const list = item?.kind === 'video' ? item.playlist : undefined
+  const idx = item?.kind === 'video' ? item.index ?? 0 : 0
+  const go = (delta: number) => {
+    if (!list || item?.kind !== 'video') return
+    const n = (idx + delta + list.length) % list.length
+    setItem({ kind: 'video', video: list[n].video, title: list[n].title, playlist: list, index: n })
+  }
 
   return (
     <ViewerContext.Provider value={{ open }}>
@@ -31,18 +44,30 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
         aria-label={item?.title}
         onClose={() => setItem(null)}
         onClick={(e) => e.target === e.currentTarget && close()}
+        onKeyDown={(e) => {
+          // RTL page: the physical left arrow is "next".
+          if (e.key === 'ArrowLeft') { e.preventDefault(); go(1) }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); go(-1) }
+        }}
       >
         {item && (
           <div className="viewer-body">
             <div className="viewer-bar">
-              <p>{item.title}</p>
+              <p>{item.title}{list ? <span className="viewer-count"> · {idx + 1} / {list.length}</span> : null}</p>
               <button type="button" className="icon-btn" onClick={close} aria-label="إغلاق">
                 <CloseIcon />
               </button>
             </div>
             {item.kind === 'video' ? (
               <div className={`viewer-frame${item.video.kind === 'drive' ? ' is-drive' : ''}`}>
+                {list && list.length > 1 && (
+                  <>
+                    <button type="button" className="viewer-nav nav-prev" onClick={() => go(-1)} aria-label="الفيديو السابق"><ChevronIcon dir="r" /></button>
+                    <button type="button" className="viewer-nav nav-next" onClick={() => go(1)} aria-label="الفيديو التالي"><ChevronIcon dir="l" /></button>
+                  </>
+                )}
                 <iframe
+                  key={item.title}
                   src={embedUrl(item.video)}
                   title={item.title}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
@@ -170,11 +195,11 @@ export function BeforeAfter() {
 }
 
 /* ===== Montage & reels: two rows that advance on their own ===== */
-function ReelCard({ reel, index }: { reel: Reel; index: number }) {
+function ReelCard({ reel, index, list = REELS }: { reel: Reel; index: number; list?: Reel[] }) {
   const { open } = useViewer()
   return (
     <li className="reel">
-      <button type="button" onClick={() => open({ kind: 'video', video: reel.video, title: reel.title })}>
+      <button type="button" onClick={() => open({ kind: 'video', video: reel.video, title: reel.title, playlist: list, index })}>
         <span className="media reel-media">
           <img src={reel.cover} alt="" loading={index < 6 ? 'eager' : 'lazy'} decoding="async" width={360} height={640} />
           <span className="reel-badge" aria-hidden="true"><span className="rec-dot" /> R.{String(index + 1).padStart(2, '0')}</span>
@@ -186,11 +211,11 @@ function ReelCard({ reel, index }: { reel: Reel; index: number }) {
   )
 }
 
-function FilmCard({ reel }: { reel: Reel }) {
+function FilmCard({ reel, index, list = FILMS }: { reel: Reel; index: number; list?: Reel[] }) {
   const { open } = useViewer()
   return (
     <li className="film">
-      <button type="button" onClick={() => open({ kind: 'video', video: reel.video, title: reel.title })}>
+      <button type="button" onClick={() => open({ kind: 'video', video: reel.video, title: reel.title, playlist: list, index })}>
         <span className="media film-thumb">
           <img src={reel.cover} alt="" loading="lazy" decoding="async" width={320} height={180} />
           <span className="film-play" aria-hidden="true"><PlayIcon /></span>
@@ -201,7 +226,36 @@ function FilmCard({ reel }: { reel: Reel }) {
   )
 }
 
+/* ===== All montage works: one gallery, never leaves the site ===== */
+function MontageGallery({ dlgRef }: { dlgRef: React.RefObject<HTMLDialogElement | null> }) {
+  const { open } = useViewer()
+  return (
+    <dialog ref={dlgRef} className="montage-all" aria-label="كل أعمال المونتاج" onClick={(e) => e.target === e.currentTarget && dlgRef.current?.close()}>
+      <div className="montage-all-body">
+        <div className="viewer-bar">
+          <p>كل أعمال المونتاج <span className="viewer-count">· {ALL_MONTAGE.length} فيديو</span></p>
+          <button type="button" className="icon-btn" onClick={() => dlgRef.current?.close()} aria-label="إغلاق"><CloseIcon /></button>
+        </div>
+        <ul className="montage-grid">
+          {ALL_MONTAGE.map((r, i) => (
+            <li key={r.title}>
+              <button type="button" onClick={() => open({ kind: 'video', video: r.video, title: r.title, playlist: ALL_MONTAGE, index: i })}>
+                <span className="media montage-thumb">
+                  <img src={r.cover} alt="" loading="lazy" decoding="async" />
+                  <span className="reel-play" aria-hidden="true"><PlayIcon /></span>
+                </span>
+                <span className="montage-title">{r.title}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </dialog>
+  )
+}
+
 export function Reels() {
+  const galleryRef = useRef<HTMLDialogElement>(null)
   const shorts = useAutoScroll<HTMLUListElement>(3200)
   const films = useAutoScroll<HTMLUListElement>(4600)
   const isAuto = shorts.isAuto || films.isAuto
@@ -224,9 +278,9 @@ export function Reels() {
               <button type="button" className="chip" onClick={toggleAll} aria-pressed={!isAuto}>
                 {isAuto ? 'إيقاف التمرير التلقائي' : 'تشغيل التمرير التلقائي'}
               </button>
-              <a className="btn btn-ghost" href={CONTACT.socials[2].href} target="_blank" rel="noopener noreferrer">
+              <button type="button" className="btn btn-ghost" onClick={() => galleryRef.current?.showModal()}>
                 كل أعمال المونتاج <ArrowIcon />
-              </a>
+              </button>
             </div>
           }
         />
@@ -234,9 +288,10 @@ export function Reels() {
           {REELS.map((r, i) => <ReelCard key={r.title} reel={r} index={i} />)}
         </ul>
         <ul ref={films.ref} className="reel-row films" aria-label={`أفلام — ${FILMS.length} فيديو`}>
-          {FILMS.map((r) => <FilmCard key={r.title} reel={r} />)}
+          {FILMS.map((r, i) => <FilmCard key={r.title} reel={r} index={i} />)}
         </ul>
       </div>
+      <MontageGallery dlgRef={galleryRef} />
     </section>
   )
 }
