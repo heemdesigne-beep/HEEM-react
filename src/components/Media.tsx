@@ -13,7 +13,7 @@ const ChevronIcon = ({ dir }: { dir: 'l' | 'r' }) => (
 )
 
 /* ===== Viewer: one dialog for videos and enlarged images ===== */
-type ViewerItem = { kind: 'video'; video: Video; title: string; playlist?: Reel[]; index?: number } | { kind: 'image'; src: string; title: string }
+type ViewerItem = { kind: 'video'; video: Video; title: string; playlist?: Reel[]; index?: number } | { kind: 'image'; src: string; title: string; images?: string[]; index?: number }
 type ViewerApi = { open: (item: ViewerItem) => void }
 const ViewerContext = createContext<ViewerApi>({ open: () => undefined })
 export const useViewer = () => useContext(ViewerContext)
@@ -28,19 +28,23 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
   }, [])
   const close = () => ref.current?.close()
   const list = item?.kind === 'video' ? item.playlist : undefined
-  const idx = item?.kind === 'video' ? item.index ?? 0 : 0
+  const imgs = item?.kind === 'image' ? item.images : undefined
+  const idx = item?.kind === 'video' ? item.index ?? 0 : item?.kind === 'image' ? item.index ?? 0 : 0
+  const count = list?.length ?? imgs?.length ?? 0
+  // Reels are tall: open them in a portrait frame, not a wide one.
+  const vertical = item?.kind === 'video' && !!list && REELS.some((r) => r.video.id === item.video.id)
   const go = (delta: number) => {
-    if (!list || item?.kind !== 'video') return
-    const n = (idx + delta + list.length) % list.length
-    setItem({ kind: 'video', video: list[n].video, title: list[n].title, playlist: list, index: n })
+    if (!item || count < 2) return
+    const n = (idx + delta + count) % count
+    if (item.kind === 'video' && list) setItem({ kind: 'video', video: list[n].video, title: list[n].title, playlist: list, index: n })
+    else if (item.kind === 'image' && imgs) setItem({ kind: 'image', src: imgs[n], title: item.title, images: imgs, index: n })
   }
-
   return (
     <ViewerContext.Provider value={{ open }}>
       {children}
       <dialog
         ref={ref}
-        className={`viewer viewer-${item?.kind ?? 'video'}`}
+        className={`viewer viewer-${item?.kind ?? 'video'}${vertical ? ' is-vertical' : ''}`}
         aria-label={item?.title}
         onClose={() => setItem(null)}
         onClick={(e) => e.target === e.currentTarget && close()}
@@ -53,7 +57,7 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
         {item && (
           <div className="viewer-body">
             <div className="viewer-bar">
-              <p>{item.title}{list ? <span className="viewer-count"> · {idx + 1} / {list.length}</span> : null}</p>
+              <p>{item.title}{count > 1 ? <span className="viewer-count" dir="ltr"> · {idx + 1} / {count}</span> : null}</p>
               <button type="button" className="icon-btn" onClick={close} aria-label="إغلاق">
                 <CloseIcon />
               </button>
@@ -71,10 +75,10 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
             ) : (
               <img className="viewer-img" src={item.src} alt={item.title} />
             )}
-            {item.kind === 'video' && list && list.length > 1 && (
+            {count > 1 && (
               <div className="viewer-navbar">
                 <button type="button" className="nav-btn" onClick={() => go(-1)}><ChevronIcon dir="r" /> السابق</button>
-                <span className="nav-pos">{idx + 1} / {list.length}</span>
+                <span className="nav-pos" dir="ltr">{idx + 1} / {count}</span>
                 <button type="button" className="nav-btn" onClick={() => go(1)}>التالي <ChevronIcon dir="l" /></button>
               </div>
             )}

@@ -1,37 +1,64 @@
-import { useEffect, useState } from 'react'
-import { CATEGORY_LABEL, FEATURED, PROJECTS, waLink } from '../data'
-import type { Category, Project } from '../data'
+import { useEffect, useRef, useState } from 'react'
+import { ALL_MONTAGE, CATEGORY_LABEL } from '../data'
+import type { Category, Video } from '../data'
+import { WORKS } from '../works'
 import { useAutoScroll } from '../hooks'
 import { SectionHead } from './Chrome'
 import { useViewer } from './Media'
-import { ArrowIcon, PlayIcon } from './icons'
+import { ArrowIcon, CloseIcon, PlayIcon } from './icons'
 
 type Filter = 'all' | Category
-type Slide = Project & { isFeatured?: boolean }
+type Slide = {
+  id: string
+  title: string
+  summary: string
+  category: Category
+  tag: string
+  image: string
+  images?: string[]
+  video?: Video
+  videoIndex?: number
+  isFeatured?: boolean
+}
 
 const FILTERS: Filter[] = ['all', 'identity', 'print', 'social', 'video']
 const filterLabel = (f: Filter) => (f === 'all' ? 'الكل' : CATEGORY_LABEL[f])
 const pad = (n: number) => String(n).padStart(2, '0')
 
+const order: Record<string, number> = { identity: 0, social: 1, print: 2 }
 const SLIDES: Slide[] = [
-  {
-    id: FEATURED.id,
-    title: FEATURED.title,
-    summary: FEATURED.summary,
-    category: 'identity',
-    tag: 'هوية بصرية · شعار',
-    image: FEATURED.image,
-    isFeatured: true,
-  },
-  ...PROJECTS,
+  ...[...WORKS]
+    .sort((a, b) => (a.id === 'petra' ? -1 : b.id === 'petra' ? 1 : order[a.category] - order[b.category]))
+    .map((w): Slide => ({
+      id: w.id,
+      title: w.title,
+      summary: w.summary,
+      category: w.category,
+      tag: w.tag,
+      image: w.cover,
+      images: w.images,
+      isFeatured: w.id === 'petra',
+    })),
+  ...ALL_MONTAGE.map((r, i): Slide => ({
+    id: `video-${i}`,
+    title: r.title,
+    summary: 'مونتاج وموشن جرافيك',
+    category: 'video',
+    tag: 'مونتاج',
+    image: r.cover,
+    video: r.video,
+    videoIndex: i,
+  })),
 ]
+
+const openSlide = (open: ReturnType<typeof useViewer>['open'], slide: Slide) =>
+  slide.video
+    ? open({ kind: 'video', video: slide.video, title: slide.title, playlist: ALL_MONTAGE, index: slide.videoIndex })
+    : open({ kind: 'image', src: slide.images?.[0] ?? slide.image, title: slide.title, images: slide.images, index: 0 })
 
 function WorkSlide({ slide, index, isActive }: { slide: Slide; index: number; isActive: boolean }) {
   const { open } = useViewer()
-  const handleOpen = () =>
-    slide.video
-      ? open({ kind: 'video', video: slide.video, title: slide.title })
-      : open({ kind: 'image', src: slide.image, title: slide.title })
+  const handleOpen = () => openSlide(open, slide)
   const actionLabel = slide.video ? 'شغّل الفيديو' : 'عرض المشروع'
 
   return (
@@ -61,7 +88,43 @@ function WorkSlide({ slide, index, isActive }: { slide: Slide; index: number; is
   )
 }
 
+/* ===== Every project in one gallery (stays on the site) ===== */
+function AllWorks({ dlgRef }: { dlgRef: React.RefObject<HTMLDialogElement | null> }) {
+  const { open } = useViewer()
+  const [f, setF] = useState<Filter>('all')
+  const list = f === 'all' ? SLIDES : SLIDES.filter((s) => s.category === f)
+  return (
+    <dialog ref={dlgRef} className="montage-all" aria-label="كل الأعمال" onClick={(e) => e.target === e.currentTarget && dlgRef.current?.close()}>
+      <div className="montage-all-body">
+        <div className="viewer-bar">
+          <p>كل الأعمال <span className="viewer-count">· {list.length} مشروع</span></p>
+          <button type="button" className="icon-btn" onClick={() => dlgRef.current?.close()} aria-label="إغلاق"><CloseIcon /></button>
+        </div>
+        <div className="all-tabs" role="tablist">
+          {FILTERS.map((x) => (
+            <button key={x} type="button" role="tab" aria-selected={f === x} className={f === x ? 'is-on' : undefined} onClick={() => setF(x)}>{filterLabel(x)}</button>
+          ))}
+        </div>
+        <ul className="montage-grid works-grid">
+          {list.map((s) => (
+            <li key={s.id}>
+              <button type="button" onClick={() => openSlide(open, s)}>
+                <span className="media montage-thumb work-thumb">
+                  <img src={s.image} alt="" loading="lazy" decoding="async" />
+                  {s.video && <span className="reel-play" aria-hidden="true"><PlayIcon /></span>}
+                </span>
+                <span className="montage-title">{s.title}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </dialog>
+  )
+}
+
 export function Work() {
+  const allRef = useRef<HTMLDialogElement>(null)
   const [filter, setFilter] = useState<Filter>('all')
   const track = useAutoScroll<HTMLUListElement>(4200)
   const visible = filter === 'all' ? SLIDES : SLIDES.filter((p) => p.category === filter)
@@ -120,11 +183,12 @@ export function Work() {
               <ArrowIcon />
             </button>
           </div>
-          <a className="btn btn-ghost work-all" href={waLink('مرحبًا محمد، أريد رؤية أعمال أكثر في مجال مشروعي.')} target="_blank" rel="noopener noreferrer">
-            كل الأعمال — 40+ مشروع <ArrowIcon />
-          </a>
+          <button type="button" className="btn btn-ghost work-all" onClick={() => allRef.current?.showModal()}>
+            كل الأعمال — {SLIDES.length} مشروع <ArrowIcon />
+          </button>
         </div>
       </div>
+      <AllWorks dlgRef={allRef} />
     </section>
   )
 }

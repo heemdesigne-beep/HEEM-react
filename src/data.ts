@@ -29,7 +29,7 @@ export type Video = { kind: 'youtube' | 'drive'; id: string }
 export const embedUrl = (v: Video) =>
   v.kind === 'youtube'
     ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`
-    : `https://drive.google.com/file/d/${v.id}/preview`
+    : `https://drive.google.com/file/d/${v.id}/preview?autoplay=1`
 
 export const SHOWREEL: Video = { kind: 'youtube', id: 'M8fBFyw1Z-E' }
 
