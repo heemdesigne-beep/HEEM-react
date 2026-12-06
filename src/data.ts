@@ -88,7 +88,7 @@ export const FILMS: Reel[] = [
 ]
 
 export const REELS: Reel[] = [
-  { title: 'عمل مونتاج جديد', cover: 'https://drive.google.com/thumbnail?id=1ahNWwaCD6PPgmaGnH-CT9Yhdftn3m6vx&sz=w600', video: d('1ahNWwaCD6PPgmaGnH-CT9Yhdftn3m6vx') },
+  { title: 'HMS Victory — تاريخ السفينة', cover: '/reels/hms-victory.jpg', video: d('1ahNWwaCD6PPgmaGnH-CT9Yhdftn3m6vx') },
   { title: 'دبي - فيلا كلاسيك', cover: 'https://drive.google.com/thumbnail?id=1A75ZsSekuIRm1-bmpsYEmfdCCkJ5gJk4&sz=w600', video: d('1A75ZsSekuIRm1-bmpsYEmfdCCkJ5gJk4') },
   { title: 'مشروعين متشابهين - دبي', cover: '/reels/drive-1bK0Zbwj0y_ojgIiHPWcZDAc28u-tsxNL.jpg', video: d('1bK0Zbwj0y_ojgIiHPWcZDAc28u-tsxNL') },
   { title: 'فيلا مودرن - دبي', cover: '/reels/drive-1opMaWJPB-ORHEz7dCwNM97Nqfl6_NuNa.jpg', video: d('1opMaWJPB-ORHEz7dCwNM97Nqfl6_NuNa') },
