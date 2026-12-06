@@ -5,6 +5,7 @@ import { Footer, Header, StickyBar } from './components/Chrome'
 import { Hero } from './components/Hero'
 import { BeforeAfter, Reels, Showreel, ViewerProvider } from './components/Media'
 import { Work } from './components/Work'
+import { Courses } from './components/Courses'
 import { About, Contact, Faq, Feedback, Partners, Process, Services } from './components/Sections'
 
 const CHAPTER_IDS = CHAPTERS.map((c) => c.id)
@@ -35,6 +36,7 @@ export default function App() {
         <Reels />
         <About />
         <Services />
+        <Courses />
         <Partners />
         <Feedback />
         <Process />
