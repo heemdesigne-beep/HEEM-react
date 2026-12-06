@@ -20,9 +20,9 @@ export function Courses() {
   const [when, setWhen] = useState('')
   const [error, setError] = useState('')
 
-  const book = (c: Booking) => {
+  const book = (c: Booking, asGroup = false) => {
     setCourse(c)
-    setGroup(false)
+    setGroup(asGroup)
     setError('')
     dlgRef.current?.showModal()
   }
@@ -95,9 +95,18 @@ export function Courses() {
             <ul className="course-tags">{BUNDLE.facts.map((f) => <li key={f}>{f}</li>)}</ul>
           </div>
           <div className="bundle-buy">
-            <p className="course-price big"><b>{money(BUNDLE.price)}</b> <s>{money(BUNDLE.oldPrice)}</s></p>
-            <button type="button" className="btn btn-primary" onClick={() => book({ title: 'الباقة الشاملة (3 كورسات)', series: '24 محاضرة', price: BUNDLE.price, bundle: true })}>احجز الباقة الشاملة</button>
-            <p className="bundle-group">عرض 3 أصحاب: ثلاث باقات بـ <b>{money(BUNDLE.group.price)}</b> بدل <s>{money(BUNDLE.group.oldPrice)}</s>، وتوفروا {money(BUNDLE.group.save)}.</p>
+            <div className="bundle-box">
+              <p className="bundle-label">باقة لشخص واحد</p>
+              <p className="course-price big"><b>{money(BUNDLE.price)}</b> <s>{money(BUNDLE.oldPrice)}</s></p>
+              <button type="button" className="btn btn-primary" onClick={() => book({ title: 'الباقة الشاملة (3 كورسات)', series: '24 محاضرة', price: BUNDLE.price, bundle: true })}>احجز الباقة الشاملة</button>
+            </div>
+            <div className="bundle-box is-group">
+              <p className="bundle-badge">عرض 3 أصحاب</p>
+              <p className="bundle-label">اشتركوا 3 مع بعض: 3 باقات شاملة</p>
+              <p className="course-price big"><b>{money(BUNDLE.group.price)}</b> <s>{money(BUNDLE.group.oldPrice)}</s></p>
+              <p className="bundle-save">توفّروا {money(BUNDLE.group.save)}</p>
+              <button type="button" className="btn btn-ink" onClick={() => book({ title: 'الباقة الشاملة (3 كورسات)', series: '24 محاضرة', price: BUNDLE.price, bundle: true }, true)}>احجز عرض 3 أصحاب</button>
+            </div>
           </div>
         </div>
       </div>
