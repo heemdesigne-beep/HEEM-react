@@ -60,12 +60,6 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
             </div>
             {item.kind === 'video' ? (
               <div className={`viewer-frame${item.video.kind === 'drive' ? ' is-drive' : ''}`}>
-                {list && list.length > 1 && (
-                  <>
-                    <button type="button" className="viewer-nav nav-prev" onClick={() => go(-1)} aria-label="الفيديو السابق"><ChevronIcon dir="r" /></button>
-                    <button type="button" className="viewer-nav nav-next" onClick={() => go(1)} aria-label="الفيديو التالي"><ChevronIcon dir="l" /></button>
-                  </>
-                )}
                 <iframe
                   key={item.title}
                   src={embedUrl(item.video)}
@@ -76,6 +70,13 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
               </div>
             ) : (
               <img className="viewer-img" src={item.src} alt={item.title} />
+            )}
+            {item.kind === 'video' && list && list.length > 1 && (
+              <div className="viewer-navbar">
+                <button type="button" className="nav-btn" onClick={() => go(-1)}><ChevronIcon dir="r" /> السابق</button>
+                <span className="nav-pos">{idx + 1} / {list.length}</span>
+                <button type="button" className="nav-btn" onClick={() => go(1)}>التالي <ChevronIcon dir="l" /></button>
+              </div>
             )}
           </div>
         )}
