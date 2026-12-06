@@ -594,3 +594,9 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
 
 .media.cover-failed { background: linear-gradient(160deg, #1b2a8f, #0b0d1a); }
 .media.cover-failed img { opacity: 0; }
+
+/* Play buttons drawn as a background on a full-cover pseudo-element: no positioning maths, same in every browser. */
+.reel-play, .film-play { display: none !important; }
+.reel-media::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%23fff' fill-opacity='.92'/%3E%3Cpath d='M18 14.5v15l12-7.5z' fill='%230f1640'/%3E%3C/svg%3E") center / 44px 44px no-repeat; opacity: .9; transition: transform var(--t-fast) var(--ease-out); }
+.film-thumb::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%23fff' fill-opacity='.92'/%3E%3Cpath d='M18 14.5v15l12-7.5z' fill='%230f1640'/%3E%3C/svg%3E") center / 28px 28px no-repeat; }
+.reel button:hover .reel-media::before { transform: scale(1.08); opacity: 1; }
