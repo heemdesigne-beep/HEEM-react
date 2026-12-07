@@ -629,7 +629,17 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
 .booking-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .booking-error { margin: 0; color: var(--rec); font-size: 0.875rem; }
 .booking-note { margin: 0; font-size: 0.8125rem; color: var(--muted); }
-@media (max-width: 960px) { .course-grid { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; } }
+@media (max-width: 960px) {
+  .course-grid {
+    display: grid; grid-auto-flow: column; grid-template-columns: none;
+    grid-auto-columns: min(78%, 300px); gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: 2px; margin-inline: -2px;
+  }
+  .course-grid::-webkit-scrollbar { display: none; }
+  .course { scroll-snap-align: start; }
+  .course-line { font-size: 0.8125rem; line-height: 1.6; }
+  .course-lectures ol, .course-lectures summary { font-size: 0.8125rem; }
+}
 
 .course-price { margin: 0; display: flex; align-items: baseline; gap: 10px; }
 .course-price b { font-size: 1.375rem; font-weight: 800; }
