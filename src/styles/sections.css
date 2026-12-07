@@ -683,3 +683,9 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
 .offer-time li span { font-size: 0.6875rem; }
 .offer-time .btn-ink { --bg-btn: var(--on-accent); --fg-btn: var(--accent); justify-content: center; width: 100%; }
 @media (max-width: 960px) { .offer-bar { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .offer-big { justify-items: center; } .offer-chips { justify-content: center; } }
+
+/* Old price: red strike-through; white logo in dark mode */
+.course-price s { text-decoration-line: line-through; text-decoration-color: #e5282d; text-decoration-thickness: 2px; }
+.bundle-box.is-group .course-price s { text-decoration-color: #ff6b6b; }
+[data-theme='dark'] .course-price s { text-decoration-color: #ff4d52; }
+[data-theme='dark'] .logo-mark { background: #fff; }
