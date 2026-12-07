@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { SectionHead } from './Chrome'
-import { BUNDLE, COURSES } from '../data'
+import { BUNDLE, COURSES, OFFER_END } from '../data'
 import { waLink } from '../data'
 
 
@@ -12,7 +12,34 @@ const emptyPerson = (): Person => ({ name: '', level: '', goal: '' })
 const LEVELS = ['مبتدئ: لم أبدأ بعد', 'أساسيات: تعلّمت بعض الأشياء', 'متوسط: أشتغل أحيانًا', 'محترف: أريد التطوير']
 const money = (n: number) => `${n.toLocaleString('en-US')} جنيه`
 
+function useOfferLeft() {
+  const [left, setLeft] = useState(() => OFFER_END - Date.now())
+  useEffect(() => {
+    const t = window.setInterval(() => setLeft(OFFER_END - Date.now()), 1000)
+    return () => window.clearInterval(t)
+  }, [])
+  return left
+}
+
+function Countdown({ left }: { left: number }) {
+  const t = Math.max(0, Math.floor(left / 1000))
+  const parts: [number, string][] = [[Math.floor(t / 86400), 'يوم'], [Math.floor((t % 86400) / 3600), 'ساعة'], [Math.floor((t % 3600) / 60), 'دقيقة'], [t % 60, 'ثانية']]
+  return (
+    <div className="offer-bar" role="timer" aria-label="الوقت المتبقي على انتهاء العرض">
+      <p>العرض ينتهي بعد</p>
+      <ul dir="ltr">
+        {parts.map(([n, label]) => <li key={label}><b>{String(n).padStart(2, '0')}</b><span>{label}</span></li>)}
+      </ul>
+      <p className="offer-note">بعد انتهاء العرض ترجع الأسعار لقيمتها الأصلية.</p>
+    </div>
+  )
+}
+
 export function Courses() {
+  const left = useOfferLeft()
+  const live = left > 0
+  const cp = (c: { price: number; oldPrice: number }) => (live ? c.price : c.oldPrice)
+  const bundlePrice = live ? BUNDLE.price : BUNDLE.oldPrice
   const dlgRef = useRef<HTMLDialogElement>(null)
   const [course, setCourse] = useState<Booking>({ title: COURSES[0].title, series: COURSES[0].series, price: COURSES[0].price })
   const [group, setGroup] = useState(false)
@@ -28,7 +55,7 @@ export function Courses() {
     dlgRef.current?.showModal()
   }
 
-  const isGroup = group && !!course.bundle
+  const isGroup = live && group && !!course.bundle
   const crew = people.slice(0, isGroup ? 3 : 1)
   const setPerson = (i: number, patch: Partial<Person>) => {
     setPeople((prev) => prev.map((p, k) => (k === i ? { ...p, ...patch } : p)))
@@ -47,7 +74,7 @@ export function Courses() {
     const lines = [
       'مرحبًا محمد، أريد حجز مكان في كورس:',
       `«${course.title}» (${course.series})`,
-      isGroup ? `نوع الحجز: عرض 3 أصحاب (${money(BUNDLE.group.price)} لـ 3 باقات)` : `السعر: ${money(course.price)}`,
+      isGroup && live ? `نوع الحجز: عرض 3 أصحاب (${money(BUNDLE.group.price)} لـ 3 باقات)` : `السعر: ${money(course.bundle ? bundlePrice : cp({ price: course.price, oldPrice: COURSES.find((x) => x.title === course.title)?.oldPrice ?? course.price }))}`,
       ...crew.flatMap((p, i) => [
         isGroup ? `\nالمشترك ${i + 1}: ${p.name.trim()}` : `الاسم: ${p.name.trim()}`,
         `المستوى: ${p.level}`,
@@ -70,6 +97,7 @@ export function Courses() {
           title={<>سلسلة «الطريق»، <em>من الصفر</em></>}
           sub="ثلاثة كورسات أونلاين تفاعلية، ثماني محاضرات في كل كورس. اختر طريقك واحجز مكانك مباشرة."
         />
+        {live && <Countdown left={left} />}
         <ul className="course-grid">
           {COURSES.map((c) => (
             <li key={c.id} className="course">
@@ -89,8 +117,8 @@ export function Courses() {
                   <summary>محاور المحاضرات</summary>
                   <ol>{c.lectures.map((l) => <li key={l}>{l}</li>)}</ol>
                 </details>
-                <p className="course-price"><b>{money(c.price)}</b> <s>{money(c.oldPrice)}</s></p>
-                <button type="button" className="btn btn-primary" onClick={() => book({ title: c.title, series: c.series, price: c.price })}>احجز مكانك</button>
+                <p className="course-price"><b>{money(cp(c))}</b>{live && <s>{money(c.oldPrice)}</s>}</p>
+                <button type="button" className="btn btn-primary" onClick={() => book({ title: c.title, series: c.series, price: cp(c) })}>احجز مكانك</button>
               </div>
             </li>
           ))}
@@ -109,16 +137,16 @@ export function Courses() {
           <div className="bundle-buy">
             <div className="bundle-box">
               <p className="bundle-label">باقة لشخص واحد</p>
-              <p className="course-price big"><b>{money(BUNDLE.price)}</b> <s>{money(BUNDLE.oldPrice)}</s></p>
-              <button type="button" className="btn btn-primary" onClick={() => book({ title: 'الباقة الشاملة (3 كورسات)', series: '24 محاضرة', price: BUNDLE.price, bundle: true })}>احجز الباقة الشاملة</button>
+              <p className="course-price big"><b>{money(bundlePrice)}</b>{live && <s>{money(BUNDLE.oldPrice)}</s>}</p>
+              <button type="button" className="btn btn-primary" onClick={() => book({ title: 'الباقة الشاملة (3 كورسات)', series: '24 محاضرة', price: bundlePrice, bundle: true })}>احجز الباقة الشاملة</button>
             </div>
-            <div className="bundle-box is-group">
+            {live && <div className="bundle-box is-group">
               <p className="bundle-badge">عرض 3 أصحاب</p>
               <p className="bundle-label">اشتركوا 3 مع بعض: 3 باقات شاملة</p>
               <p className="course-price big"><b>{money(BUNDLE.group.price)}</b> <s>{money(BUNDLE.group.oldPrice)}</s></p>
               <p className="bundle-save">توفّروا {money(BUNDLE.group.save)}</p>
-              <button type="button" className="btn btn-ink" onClick={() => book({ title: 'الباقة الشاملة (3 كورسات)', series: '24 محاضرة', price: BUNDLE.price, bundle: true }, true)}>احجز عرض 3 أصحاب</button>
-            </div>
+              <button type="button" className="btn btn-ink" onClick={() => book({ title: 'الباقة الشاملة (3 كورسات)', series: '24 محاضرة', price: bundlePrice, bundle: true }, true)}>احجز عرض 3 أصحاب</button>
+            </div>}
           </div>
         </div>
       </div>
@@ -126,7 +154,7 @@ export function Courses() {
       <dialog ref={dlgRef} className="booking" aria-label="حجز كورس" onClick={(e) => e.target === e.currentTarget && dlgRef.current?.close()}>
         <form onSubmit={submit} noValidate>
           <h3>حجز: {course.title}</h3>
-          {course.bundle && (
+          {live && course.bundle && (
             <label className="booking-check">
               <input type="checkbox" checked={group} onChange={(e) => { setGroup(e.target.checked); setError('') }} />
               <span>هنشترك 3 أصحاب مع بعض (عرض {money(BUNDLE.group.price)} لـ 3 باقات)</span>

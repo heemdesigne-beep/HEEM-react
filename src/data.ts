@@ -272,3 +272,6 @@ export const BUNDLE = {
   oldPrice: 3750,
   group: { price: 7000, oldPrice: 11250, save: 4250 },
 }
+
+/* Offer ends Tue 5 Jan 2027, 23:59:59 Cairo time (UTC+2), 29 days after launch. After it, every price returns to its old value on its own. */
+export const OFFER_END = new Date('2027-01-05T23:59:59+02:00').getTime()
