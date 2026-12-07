@@ -663,10 +663,23 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
 .booking-person { margin: 0; padding: 14px; display: grid; gap: 12px; border: 1px solid var(--line-strong); border-radius: 10px; min-width: 0; }
 .booking-person legend { padding-inline: 6px; font-weight: 800; font-size: 0.875rem; color: var(--accent-text); }
 
-.offer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 0 0 clamp(18px, 2.5vw, 28px); padding: 14px 20px; border: 1px solid var(--accent); border-radius: 12px; background: var(--surface); }
-.offer-bar p { margin: 0; font-weight: 800; }
-.offer-bar .offer-note { font-weight: 400; font-size: 0.8125rem; color: var(--muted); margin-inline-start: auto; }
-.offer-bar ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
-.offer-bar li { display: grid; justify-items: center; min-width: 56px; padding: 8px 10px; border-radius: 8px; background: var(--accent); color: var(--on-accent); }
-.offer-bar li b { font-family: var(--font-data); font-size: 1.375rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.offer-bar li span { font-size: 0.6875rem; opacity: 0.85; }
+
+/* Offer banner: the discount itself is the biggest thing in it */
+.offer-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 3vw, 40px); padding: clamp(18px, 2.4vw, 30px) clamp(20px, 3vw, 40px); border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent); }
+.offer-big { display: grid; justify-items: start; line-height: 1; }
+.offer-kicker { font-weight: 800; font-size: clamp(1rem, 0.8rem + 0.8vw, 1.375rem); opacity: 0.92; }
+.offer-big b { font-family: var(--font-display, var(--font-data)); font-size: clamp(4.5rem, 3rem + 6vw, 8.5rem); font-weight: 900; letter-spacing: -0.03em; line-height: 0.95; }
+.offer-big b small { font-size: 0.5em; margin-inline-start: 0.04em; }
+.offer-mid { display: grid; gap: 12px; }
+.offer-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.offer-chips li { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgb(255 255 255 / 0.16); font-size: 0.9375rem; font-weight: 700; }
+.offer-chips li b { font-size: 1.125rem; font-weight: 900; }
+.offer-bar .offer-note { margin: 0; font-size: 0.8125rem; font-weight: 400; opacity: 0.85; }
+.offer-time { display: grid; gap: 10px; justify-items: center; }
+.offer-time p { margin: 0; font-weight: 800; font-size: 0.9375rem; }
+.offer-time ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+.offer-time li { display: grid; justify-items: center; min-width: 54px; padding: 8px 8px 6px; border-radius: 8px; background: var(--on-accent); color: var(--accent); }
+.offer-time li b { font-family: var(--font-data); font-size: 1.375rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.offer-time li span { font-size: 0.6875rem; }
+.offer-time .btn-ink { --bg-btn: var(--on-accent); --fg-btn: var(--accent); justify-content: center; width: 100%; }
+@media (max-width: 960px) { .offer-bar { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .offer-big { justify-items: center; } .offer-chips { justify-content: center; } }

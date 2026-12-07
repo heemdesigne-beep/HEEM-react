@@ -21,16 +21,35 @@ function useOfferLeft() {
   return left
 }
 
+const pct = (price: number, old: number) => Math.round((1 - price / old) * 100)
+
 function Countdown({ left }: { left: number }) {
   const t = Math.max(0, Math.floor(left / 1000))
   const parts: [number, string][] = [[Math.floor(t / 86400), 'يوم'], [Math.floor((t % 86400) / 3600), 'ساعة'], [Math.floor((t % 3600) / 60), 'دقيقة'], [t % 60, 'ثانية']]
+  const single = pct(COURSES[0].price, COURSES[0].oldPrice)
+  const bundle = pct(BUNDLE.price, BUNDLE.oldPrice)
+  const group = pct(BUNDLE.group.price, BUNDLE.group.oldPrice)
   return (
     <div className="offer-bar" role="timer" aria-label="الوقت المتبقي على انتهاء العرض">
-      <p>العرض ينتهي بعد</p>
-      <ul dir="ltr">
-        {parts.map(([n, label]) => <li key={label}><b>{String(n).padStart(2, '0')}</b><span>{label}</span></li>)}
-      </ul>
-      <p className="offer-note">بعد انتهاء العرض ترجع الأسعار لقيمتها الأصلية.</p>
+      <div className="offer-big">
+        <span className="offer-kicker">خصم يصل إلى</span>
+        <b dir="ltr">{group}<small>%</small></b>
+      </div>
+      <div className="offer-mid">
+        <ul className="offer-chips">
+          <li><b dir="ltr">{single}%</b> كورس منفرد</li>
+          <li><b dir="ltr">{bundle}%</b> الباقة الشاملة</li>
+          <li><b dir="ltr">{group}%</b> عرض 3 أصحاب</li>
+        </ul>
+        <p className="offer-note">العرض لفترة محدودة، وبعده ترجع الأسعار لقيمتها الأصلية.</p>
+      </div>
+      <div className="offer-time">
+        <p>ينتهي بعد</p>
+        <ul dir="ltr">
+          {parts.map(([n, label]) => <li key={label}><b>{String(n).padStart(2, '0')}</b><span>{label}</span></li>)}
+        </ul>
+        <a className="btn btn-ink" href="#course-grid" onClick={(e) => { e.preventDefault(); document.getElementById('course-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>شوف الأسعار</a>
+      </div>
     </div>
   )
 }
@@ -98,7 +117,7 @@ export function Courses() {
           sub="ثلاثة كورسات أونلاين تفاعلية، ثماني محاضرات في كل كورس. اختر طريقك واحجز مكانك مباشرة."
         />
         {live && <Countdown left={left} />}
-        <ul className="course-grid">
+        <ul id="course-grid" className="course-grid">
           {COURSES.map((c) => (
             <li key={c.id} className="course">
               <div className="media course-cover">
