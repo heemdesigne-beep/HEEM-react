@@ -150,7 +150,6 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <p className="footer-mark" aria-hidden="true">هيم — HEEM</p>
         <div className="footer-row">
           <ul className="footer-links">
             {CONTACT.socials.map((s) => (
