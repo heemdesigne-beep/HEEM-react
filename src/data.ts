@@ -89,6 +89,7 @@ export const FILMS: Reel[] = [
 ]
 
 export const REELS: Reel[] = [
+  { title: 'استعراض الأخشاب — موشن جرافيك', cover: '/reels/wood-showcase.jpg', video: d('1f-4fIDvEznf7WNQlTrKBmHvilFUgvm2r') },
   { title: 'شام — فروع الإمارات', cover: '/reels/shaam-uae-branches.jpg', video: d('1fRyJE_gl5JS25UPmT6_vrjFvmePfSq9o') },
   { title: 'HMS Victory — تاريخ السفينة', cover: '/reels/hms-victory.jpg', video: d('1ahNWwaCD6PPgmaGnH-CT9Yhdftn3m6vx') },
   { title: 'دبي - فيلا كلاسيك', cover: 'https://drive.google.com/thumbnail?id=1A75ZsSekuIRm1-bmpsYEmfdCCkJ5gJk4&sz=w600', video: d('1A75ZsSekuIRm1-bmpsYEmfdCCkJ5gJk4') },
