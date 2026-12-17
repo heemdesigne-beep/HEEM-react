@@ -81,7 +81,6 @@ const d = (id: string): Video => ({ kind: 'drive', id })
 const y = (id: string): Video => ({ kind: 'youtube', id })
 
 export const FILMS: Reel[] = [
-  { title: 'AM HSE Solutions — منصة التدريب', cover: '/reels/am-hse-platform.jpg', video: d('1IFrv96Nuaa8yGwAHJjFRB5seRL8PuAsb') },
   { title: 'مشروع تطوير وتوسعة طريق أجدابيا–جالو', cover: '/reels/ajdabiya-jalu-road.webp', video: d('18pW2nggBhYorvFh51F6mp_4EUNSIziTp') },
   { title: 'Vertex — تطوير فيديو المنصة', cover: '/reels/yt-1wtut-tCtPI.jpg', video: y('1wtut-tCtPI') },
   { title: 'Vertex — تصوير واحد، مشهد جديد بالكامل', cover: '/reels/yt-ZlxMx7Wcyz0.jpg', video: y('ZlxMx7Wcyz0') },
