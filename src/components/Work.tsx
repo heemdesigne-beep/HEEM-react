@@ -16,6 +16,7 @@ type Slide = {
   tag: string
   image: string
   images?: string[]
+  document?: string
   video?: Video
   videoIndex?: number
   isFeatured?: boolean
@@ -37,6 +38,7 @@ const SLIDES: Slide[] = [
       tag: w.tag,
       image: w.cover,
       images: w.images,
+      document: w.document,
       isFeatured: w.id === 'petra',
     })),
   ...ALL_MONTAGE.map((r, i): Slide => ({
@@ -78,6 +80,7 @@ function WorkSlide({ slide, index, isActive }: { slide: Slide; index: number; is
             <button type="button" className="btn btn-light" onClick={handleOpen} tabIndex={-1} aria-hidden="true">
               {slide.video && <PlayIcon />} {actionLabel}
             </button>
+            {slide.document && <a className="btn btn-glass" href={slide.document} target="_blank" rel="noopener noreferrer">دليل الهوية PDF <ArrowIcon /></a>}
             {slide.isFeatured && (
               <a className="btn btn-glass" href="#before-after">الشعار قبل وبعد <ArrowIcon /></a>
             )}
@@ -115,6 +118,7 @@ function AllWorks({ dlgRef }: { dlgRef: React.RefObject<HTMLDialogElement | null
                 </span>
                 <span className="montage-title">{s.title}</span>
               </button>
+              {s.document && <a href={s.document} target="_blank" rel="noopener noreferrer">دليل الهوية PDF</a>}
             </li>
           ))}
         </ul>

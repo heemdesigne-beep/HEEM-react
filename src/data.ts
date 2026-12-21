@@ -144,6 +144,7 @@ export const SERVICES = [
 ]
 
 export const PARTNERS = [
+  'rewayet-podcast',
   'top-wood',
   'petra', 'vertex', 'kollagena', 'muloha', 'jaddathi', 'pulse', 'sanad', 'shaam', 'nawa', 'rakayez',
   'khobaraa', 'bahri', 'shawarma-hatab', 'hawawshi-art', 'civil-affairs', 'rawahel-alhajj',
@@ -153,6 +154,7 @@ export const PARTNERS = [
 
 /** Intrinsic sizes (avoid layout shift in the marquee) and dark-ink logos that need to turn white on dark. */
 export const PARTNER_SIZE: Record<string, [number, number]> = {
+  'rewayet-podcast': [1774, 887],
   'top-wood': [1254, 1254],
   'airon': [519, 260],
   'ajyal-alkharj-schools': [243, 228],
