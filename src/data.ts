@@ -81,6 +81,7 @@ const d = (id: string): Video => ({ kind: 'drive', id })
 const y = (id: string): Video => ({ kind: 'youtube', id })
 
 export const FILMS: Reel[] = [
+  { title: 'بودكاست', cover: 'https://drive.google.com/thumbnail?id=1yMod3j34qoo8uefoqXwEsH6oMd6hZTJ0&sz=w1000', video: d('1yMod3j34qoo8uefoqXwEsH6oMd6hZTJ0') },
   { title: 'AM HSE Solutions — منصة التدريب', cover: '/reels/am-hse-platform.jpg', video: d('1CVANFWZYDobprCa1fn-wdWQP1BpHewKL') },
   { title: 'مشروع تطوير وتوسعة طريق أجدابيا–جالو', cover: '/reels/ajdabiya-jalu-road.webp', video: d('18pW2nggBhYorvFh51F6mp_4EUNSIziTp') },
   { title: 'Vertex — تطوير فيديو المنصة', cover: '/reels/yt-1wtut-tCtPI.jpg', video: y('1wtut-tCtPI') },
@@ -143,6 +144,7 @@ export const SERVICES = [
 ]
 
 export const PARTNERS = [
+  'top-wood',
   'petra', 'vertex', 'kollagena', 'muloha', 'jaddathi', 'pulse', 'sanad', 'shaam', 'nawa', 'rakayez',
   'khobaraa', 'bahri', 'shawarma-hatab', 'hawawshi-art', 'civil-affairs', 'rawahel-alhajj',
   'national-development-agency-libya', 'alalwi', 'airon', 'green-garden', 'jap-cookies', 'shika', 'taalil',
@@ -151,6 +153,7 @@ export const PARTNERS = [
 
 /** Intrinsic sizes (avoid layout shift in the marquee) and dark-ink logos that need to turn white on dark. */
 export const PARTNER_SIZE: Record<string, [number, number]> = {
+  'top-wood': [1254, 1254],
   'airon': [519, 260],
   'ajyal-alkharj-schools': [243, 228],
   'alalwi': [318, 473],
